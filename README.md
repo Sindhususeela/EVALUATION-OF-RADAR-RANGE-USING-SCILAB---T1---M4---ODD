@@ -1,4 +1,4 @@
-# EVALUATION-OF-RADAR-RANGE-USING-SCILAB---T1---M4---ODD
+# EVALUATION-OF-RADAR-RANGE-USING-SCILAB
 ## Aim
 To calculate the maximum range of a radar system using the Radar Range Equation and verify the results through Scilab programming.
 
@@ -37,4 +37,29 @@ Where:
 
 ---
 
-## MODEL GRAPH
+## CODE
+Pt = 1000;
+G = 10;
+lambda = 0.03;
+sigma = 1;
+Pr_min = 1e-10;
+R = linspace(100,10000,100);
+Pr = (Pt*G^2*lambda^2*sigma)./((4*%pi)^3*R.^4);
+Pt_required = (Pr_min*(4*%pi)^3*R.^4)./(G^2*lambda^2*sigma);
+Pt_dB = 10*log10(Pt_required);
+Pr_dB = 10*log10(Pr);
+subplot(2,1,1);
+plot(R,Pt_dB,'b',"LineWidth",2);
+subplot(2,1,2);
+plot(R,Pr_dB,'r',"LineWidth",2);
+
+## TABULATION
+<img width="2160" height="3192" alt="WhatsApp Image 2026-12-04 at 11 04 10 AM" src="https://github.com/user-attachments/assets/10d9bbd1-32ca-488e-86c1-3f1328ca4198" />
+
+
+## OUTPUT
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e82e0acb-8151-44ae-9e56-0e709c9a0dd7" />
+
+
+## RESULT
+Thus, the maximum Range of Radar System using the Radar Range equation is verified.
