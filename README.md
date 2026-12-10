@@ -39,18 +39,31 @@ Where:
 
 ## CODE
 Pt = 1000;
+
 G = 10;
+
 lambda = 0.03;
+
 sigma = 1;
+
 Pr_min = 1e-10;
+
 R = linspace(100,10000,100);
+
 Pr = (Pt*G^2*lambda^2*sigma)./((4*%pi)^3*R.^4);
+
 Pt_required = (Pr_min*(4*%pi)^3*R.^4)./(G^2*lambda^2*sigma);
+
 Pt_dB = 10*log10(Pt_required);
+
 Pr_dB = 10*log10(Pr);
+
 subplot(2,1,1);
+
 plot(R,Pt_dB,'b',"LineWidth",2);
+
 subplot(2,1,2);
+
 plot(R,Pr_dB,'r',"LineWidth",2);
 
 ## TABULATION
